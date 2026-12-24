@@ -6,3 +6,12 @@
 .header-actions{display:flex;align-items:center;gap:10px}.language-picker select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:11px;cursor:pointer}.hero-actions{flex-wrap:wrap}.hero h1{font-size:clamp(40px,4.6vw,66px)}.toolbar{grid-template-columns:minmax(180px,1fr) minmax(190px,240px) minmax(140px,170px) minmax(155px,190px)}.tool-card{min-width:0}.topnav{gap:22px}.hero-meta{flex-wrap:wrap}.hero-copy{min-width:0}
 @media(max-width:1050px){.toolbar{grid-template-columns:1fr 1fr}.searchbox{grid-column:span 2}.select-wrap:last-child{grid-column:span 2}}
 @media(max-width:620px){.header-actions{gap:6px}.github-link{padding:8px 10px}.hero h1{font-size:46px}.hero-meta{gap:8px}.flow-line{gap:8px}.flow-arrow{margin:0}.compare-bar{gap:8px}.compare-bar>div{flex-shrink:0}.brand{font-size:11px}.brand small{font-size:8px}}
+
+@media(min-width:1051px){.toolbar{grid-template-columns:1.6fr 1.5fr 1fr 1fr 1.2fr 1.2fr}}
+@media(min-width:901px){.workflow-options{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}}
+.select-wrap,.select-wrap select,.searchbox{min-width:0}
+.active-workflow{flex-wrap:wrap;gap:8px}
+.active-workflow>div{flex:1 1 440px}
+.active-workflow ol{padding-left:20px;margin:6px 0 0;font-size:12px}
+.active-workflow a{color:var(--cyan);text-decoration:underline}
+@media(max-width:480px){.workflow-options{grid-template-columns:1fr}}

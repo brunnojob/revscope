@@ -33,8 +33,8 @@
 
 Tool lists are useful until you need to choose. RevScope adds the context that makes a list actionable:
 
-- **Search and filter:** find tools by category, platform, learning curve, and tags.
-- **Workflow shortcuts:** get a focused starting set for binary triage, Android, network behavior, or firmware.
+- **Search and filter:** find tools by category, platform, file format, CPU architecture, learning curve, and tags.
+- **Workflow shortcuts:** get a focused starting set for binary triage, Android, network behavior, firmware, or .NET analysis. For an authorized .NET assembly, find a method in [ILSpy](https://github.com/icsharpcode/ILSpy/wiki), then debug it on Windows with [dnSpyEx](https://github.com/dnSpyEx/dnSpy#debugger).
 - **Compare:** line up up to three tools by purpose, platform, license, and cost.
 - **Save locally:** keep a personal shortlist in your browser; nothing is sent to a server.
 - **Go to the source:** each entry points to an official project page and documentation.
@@ -80,6 +80,8 @@ New here? Pick an issue labeled **good first issue**. A useful tool proposal sho
 2. Supported platforms and the current license or pricing model, with a source.
 3. Official project and documentation links.
 4. Any caveat that affects a beginner's choice.
+
+Optional `formats` and `architectures` arrays in `data/tools.json` describe input files and target CPUs. For example, [radare2](https://github.com/radareorg/radare2#readme) supports `"formats": ["ELF", "PE"]` and `"architectures": ["x86-64", "ARM"]`. Reuse existing labels and omit unknown fields. Filters show only documented matches.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), then [open an issue](https://github.com/brunnojob/revscope/issues/new/choose) or submit a pull request.
 

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261115-pcapdroid">
-  <link rel="stylesheet" href="styles.css?v=20261115-pcapdroid">
+  <link rel="stylesheet" href="styles.css?v=catalog-dotnet">
 </head>
 <body>
   <a class="skip-link" href="#catalog">Skip to catalog</a>
@@ -47,6 +47,7 @@
         <button class="workflow-card" data-workflow="android"><span class="workflow-num">02</span><span><b>Android app</b><small>Decode &amp; understand</small></span><span class="workflow-arrow">↗</span></button>
         <button class="workflow-card" data-workflow="network"><span class="workflow-num">03</span><span><b>Network behavior</b><small>Observe a test app</small></span><span class="workflow-arrow">↗</span></button>
         <button class="workflow-card" data-workflow="firmware"><span class="workflow-num">04</span><span><b>Firmware lab</b><small>Inspect device images</small></span><span class="workflow-arrow">↗</span></button>
+        <button class="workflow-card" data-workflow="dotnet"><span class="workflow-num">05</span><span><b>.NET analysis</b><small>Read &amp; debug</small></span><span class="workflow-arrow">↗</span></button>
       </div>
     </section>
     <section class="catalog-section" id="catalog">
@@ -55,6 +56,8 @@
         <label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" aria-label="Search name, task, tag..." type="search" placeholder="Search name, task, tag..." autocomplete="off"><kbd>/</kbd></label>
         <label class="select-wrap"><span class="sr-only">Filter by category</span><select id="category"><option value="">All categories</option></select></label>
         <label class="select-wrap"><span class="sr-only">Filter by platform</span><select id="platform"><option value="">Any platform</option><option>Windows</option><option>macOS</option><option>Linux</option><option>Android</option><option>iOS</option></select></label>
+        <label class="select-wrap"><span class="sr-only">Filter by format</span><select id="format"><option value="">Any format</option></select></label>
+        <label class="select-wrap"><span class="sr-only">Filter by architecture</span><select id="architecture"><option value="">Any architecture</option></select></label>
         <label class="select-wrap"><span class="sr-only">Sort tools</span><select id="sort"><option value="name">Sort: A to Z</option><option value="category">Sort: Category</option><option value="level">Sort: Learning curve</option></select></label>
       </div>
       <div class="filter-row"><div class="quick-filters" role="group" aria-label="Quick filters"><button class="filter-pill active" data-quick="all">All tools</button><button class="filter-pill" data-quick="Open source">Open source</button><button class="filter-pill" data-quick="Free tier">Free tier</button><button class="filter-pill" data-quick="Beginner">Beginner friendly</button></div><button id="saved-filter" class="saved-filter" aria-pressed="false">☆ <span>Saved</span></button></div>
@@ -67,7 +70,7 @@
   <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">R<span>↗</span></span><span>REVSCOPE<small>FIELD GUIDE / v1</small></span></a><p>Open knowledge for better analysis.</p><div><a href="https://github.com/brunnojob/revscope">GitHub ↗</a><a href="https://github.com/brunnojob/revscope/issues">Issues ↗</a><span>MIT guide · 2026</span></div></footer>
   <dialog id="compare-dialog" class="compare-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close comparison">×</button></form><span class="section-kicker">SIDE BY SIDE</span><h2>Tool comparison</h2><div id="comparison-content"></div></dialog>
   <div id="compare-bar" class="compare-bar" hidden><span><b id="compare-count">0</b> tools selected</span><div><button id="clear-compare" class="button button-quiet">Clear</button><button id="compare-now" class="button button-primary">Compare tools ↗</button></div></div>
-  <script src="i18n.js?v=20261115-pcapdroid" defer></script>
-  <script src="app.js?v=20261115-pcapdroid" defer></script>
+  <script src="i18n.js?v=catalog-dotnet" defer></script>
+  <script src="app.js?v=catalog-dotnet" defer></script>
 </body>
 </html>

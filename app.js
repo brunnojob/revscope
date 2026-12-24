@@ -8,7 +8,19 @@ const empty = document.querySelector("#empty-state");
 const workflowBanner = document.querySelector("#active-workflow");
 const savedButton = document.querySelector("#saved-filter");
 const compareBar = document.querySelector("#compare-bar");
+const supportFilters = {
+  formats: document.querySelector("#format"),
+  architectures: document.querySelector("#architecture")
+};
 const workflowRules = {
+  dotnet: {
+    title: ".NET analysis",
+    tools: ["ilspy", "dnspyex"],
+    steps: [
+      "Open a .NET assembly you own or may inspect. Find a method in the C# view and note its type and name.",
+      "On Windows, open the same build, set a breakpoint in that method and run your trusted test app. Compare local values with the C# view."
+    ]
+  },
   triage: { title: "Binary triage", tools: ["die", "capa", "floss", "ghidra"] },
   android: { title: "Android app analysis", tools: ["apktool", "jadx", "frida", "mobsf", "pcapdroid"] },
   network: { title: "Network behavior", tools: ["wireshark", "mitmproxy", "burp-community", "frida", "pcapdroid"] },
@@ -43,6 +55,12 @@ function populateCategories() {
   });
   categorySelect.value = selected;
 }
+function populateSupportFilters() {
+  for (const [field, select] of Object.entries(supportFilters)) {
+    const values = new Set(tools.flatMap(tool => tool[field] ?? []));
+    for (const value of [...values].sort()) select.add(new Option(value, value));
+  }
+}
 function filteredTools() {
   const query = normalize(searchInput.value.trim());
   let result = tools.filter(tool => {
@@ -52,6 +70,8 @@ function filteredTools() {
     return (!query || haystack.includes(query))
       && (!categorySelect.value || tool.category === categorySelect.value)
       && (!platformSelect.value || tool.platform.includes(platformSelect.value))
+      && Object.entries(supportFilters).every(([field, select]) =>
+        !select.value || tool[field]?.includes(select.value))
       && (quickFilter === "all" || tool.tags.includes(quickFilter) || tool.level === quickFilter)
       && (!onlySaved || saved.has(tool.id))
       && (!activeWorkflow || workflowRules[activeWorkflow].tools.includes(tool.id));
@@ -95,7 +115,13 @@ function setWorkflow(id) {
 }
 function renderWorkflow() {
   const id = activeWorkflow;
-  workflowBanner.innerHTML = id ? `<span><b>${safe(t(workflowRules[id].title))}</b> · ${t("curated starter set")}</span><button id="clear-workflow">${t("Clear workflow ×")}</button>` : "";
+  const rule = workflowRules[id];
+  const steps = rule?.steps?.map((step, index) => {
+    const tool = tools.find(item => item.id === rule.tools[index]);
+    if (!tool) return "";
+    return `<li><a href="${safe(tool.docs)}" target="_blank" rel="noopener noreferrer">${safe(tool.name)} ↗</a> ${safe(t(step))}</li>`;
+  }).join("");
+  workflowBanner.innerHTML = id ? `<div><b>${safe(t(workflowRules[id].title))}</b> · ${t("curated starter set")}${steps ? `<ol>${steps}</ol>` : ""}</div><button id="clear-workflow">${t("Clear workflow ×")}</button>` : "";
 }
 function showComparison() {
   const selected = tools.filter(tool => comparing.has(tool.id)).map(localizedTool);
@@ -113,7 +139,7 @@ document.addEventListener("change", event => {
     translatePage(); populateCategories(); renderWorkflow(); render();
     if (document.querySelector("#compare-dialog").open) showComparison();
   }
-  if ([categorySelect, platformSelect, sortSelect].includes(event.target)) render();
+  if ([categorySelect, platformSelect, ...Object.values(supportFilters), sortSelect].includes(event.target)) render();
   if (event.target.matches("[data-compare]")) {
     if (event.target.checked && comparing.size >= 3) { event.target.checked = false; return; }
     event.target.checked ? comparing.add(event.target.dataset.compare) : comparing.delete(event.target.dataset.compare);
@@ -143,6 +169,7 @@ document.addEventListener("click", event => {
     render();
   }
   if (event.target.id === "clear-filters") {
+    for (const select of Object.values(supportFilters)) select.value = "";
     searchInput.value = ""; categorySelect.value = ""; platformSelect.value = ""; sortSelect.value = "name"; quickFilter = "all"; onlySaved = false;
     savedButton.setAttribute("aria-pressed", "false");
     document.querySelectorAll("[data-quick]").forEach(button => button.classList.toggle("active", button.dataset.quick === "all"));
@@ -156,7 +183,7 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && document.querySelector("#compare-dialog").open) document.querySelector("#compare-dialog").close();
 });
 
-fetch("data/tools.json?v=20261115-pcapdroid")
+fetch("data/tools.json?v=catalog-dotnet")
   .then(response => { if (!response.ok) throw new Error("Could not load tool catalog"); return response.json(); })
-  .then(data => { tools = data; populateCategories(); render(); })
+  .then(data => { tools = data; populateSupportFilters(); populateCategories(); renderWorkflow(); render(); })
   .catch(() => { catalogFailed = true; render(); });
