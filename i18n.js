@@ -1,5 +1,13 @@
 // English strings are stable translation keys. Tool names and license identifiers stay unchanged.
 const portuguese = {
+  "Filter by format": "Filtrar por formato",
+  "Filter by architecture": "Filtrar por arquitetura",
+  "Any format": "Qualquer formato",
+  "Any architecture": "Qualquer arquitetura",
+  ".NET analysis": "Análise .NET",
+  "Read & debug": "Ler e depurar",
+  "Open a .NET assembly you own or may inspect. Find a method in the C# view and note its type and name.": "Abra um assembly .NET seu ou que tenha autorização para analisar. Localize um método na visualização em C# e anote o tipo e o nome.",
+  "On Windows, open the same build, set a breakpoint in that method and run your trusted test app. Compare local values with the C# view.": "No Windows, abra a mesma versão, defina um ponto de interrupção nesse método e execute seu aplicativo de teste confiável. Compare os valores locais com o código C#.",
   "RevScope — Reverse Engineering Field Guide": "RevScope — Guia de Engenharia Reversa",
   "A searchable field guide to reverse engineering tools, practical workflows, and authorized analysis.": "Um guia pesquisável de ferramentas de engenharia reversa, fluxos práticos e análise autorizada.",
   "Skip to catalog": "Ir para o catálogo",
