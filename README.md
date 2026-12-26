@@ -91,4 +91,11 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), then [open an issue](https://github.com
 
 *Open knowledge for better analysis.*
 
+## 🔗 Useful Links
+
+- [All Open-Source](https://brunnodev.store/#community)
+- [brunnodeveloper](https://github.com/brunnnodeveloper)
+- [Brazillian Services](https://brunnojob.tech/)
+- [Youtube](https://www.youtube.com/@brunnojob)
+
 </div>
